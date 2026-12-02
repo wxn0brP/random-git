@@ -1,4 +1,4 @@
 export const CONFIG = {
-	WORDS_DATA: "data/words.json",
+	WORDS_DIR: "data/words",
 	GITHUB_API: "https://api.github.com/search/repositories",
 };

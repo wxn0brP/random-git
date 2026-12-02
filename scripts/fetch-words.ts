@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { mkdirSync, writeFileSync } from "fs";
 
 const SOURCE =
 	"https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018";
@@ -32,7 +32,7 @@ const WORD_RE = /^[\p{L}\p{M}]{2,24}$/u;
 const NOISE_RE = /(.)\1{2}/u;
 const NON_LATIN = new Set(["ar", "hi", "ja", "ko", "ru", "zh_cn"]);
 
-const OUTPUT = `${import.meta.dirname}/../public/data/words.json`;
+const OUTPUT = `${import.meta.dirname}/../public/data/words`;
 
 const sample = (words: string[], limit: number) => {
 	if (words.length <= limit) return words;
@@ -40,7 +40,9 @@ const sample = (words: string[], limit: number) => {
 	return Array.from({ length: limit }, (_, i) => words[Math.floor(i * step)]);
 };
 
-const data: Record<string, Record<string, string[]>> = {};
+mkdirSync(OUTPUT, { recursive: true });
+
+const languages: string[] = [];
 
 for (const [language, file] of Object.entries(LANGUAGES)) {
 	const res = await fetch(`${SOURCE}/${language}/${file}`);
@@ -72,7 +74,8 @@ for (const [language, file] of Object.entries(LANGUAGES)) {
 	}
 	if (!Object.keys(picked).length) throw new Error(`${language}: no words left`);
 
-	data[language] = picked;
+	writeFileSync(`${OUTPUT}/${language}.json`, JSON.stringify(picked));
+	languages.push(language);
 	console.log(
 		language,
 		Object.entries(picked)
@@ -81,5 +84,5 @@ for (const [language, file] of Object.entries(LANGUAGES)) {
 	);
 }
 
-await writeFileSync(OUTPUT, JSON.stringify(data));
-console.log(`wrote ${OUTPUT} (${Object.keys(data).length} languages)`);
+writeFileSync(`${OUTPUT}/index.json`, JSON.stringify(languages));
+console.log(`wrote ${OUTPUT} (${languages.length} languages)`);

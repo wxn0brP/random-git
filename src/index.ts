@@ -1,25 +1,29 @@
 import "@wxn0brp/flanker-ui/html";
 
-import { btn, guessTabel, langInput } from "./html";
+import { btn, guessTabel, languageList } from "./html";
 import { findRandomRepo } from "./random";
-import { loadLangData } from "./words";
+import { loadLangData, updateLanguages } from "./words";
 import { createToggle } from "./toggle";
 
 loadLangData();
 
 btn.addEventListener("click", findRandomRepo);
 guessTabel.addEventListener("click", findRandomRepo);
-langInput.on("change", () => {
-	qs("#findBtn").focus();
+languageList.on("change", () => {
+	updateLanguages();
 });
 
 const controlsToggler = qs("#toggleControl");
-controlsToggler.addEventListener(
-	"click",
-	createToggle(controlsToggler, qs("#controls"), (collapsed: boolean) => {
+const toggleControls = createToggle(
+	controlsToggler,
+	qs("#controls"),
+	(collapsed: boolean) => {
 		guessTabel.style.display = collapsed ? "" : "none";
-	}),
+	},
 );
+controlsToggler.addEventListener("click", toggleControls);
+
+if (window.innerWidth < 1300) toggleControls();
 
 document.addEventListener("keydown", e => {
 	if (e.key === "r") findRandomRepo();

@@ -7,10 +7,8 @@
     transform: translateX(-100%);
 }
 
-#controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+#controls label,
+#controls .field-label {
     font-size: 0.75rem;
     font-weight: 600;
     color: #8a8a8a;
@@ -18,7 +16,14 @@
     letter-spacing: 0.08em;
 }
 
-#controls label:hover {
+#controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#controls label:hover,
+#controls .field-label:hover {
     color: #a0a0a0;
 }
 
@@ -27,8 +32,50 @@
     width: 40%;
 }
 
-#controls select,
-#controls input {
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#languages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#languages label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #e0e0e0;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+}
+
+#languages label:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #a0a0a0;
+}
+
+#controls input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    accent-color: #4a9eff;
+    cursor: pointer;
+}
+
+#controls input[type="number"] {
     width: 100%;
     padding: 0.75rem 1rem;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -38,16 +85,10 @@
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-#controls select:focus,
-#controls input:focus {
+#controls input[type="number"]:focus {
     outline: none;
     border-color: #4a9eff;
     box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.2);
-}
-
-#controls select option {
-    background: #1a1a2e;
-    color: #e0e0e0;
 }
 
 .row {
