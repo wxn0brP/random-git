@@ -2,7 +2,6 @@ import { renderHistory, saveToHistory } from "./history";
 import {
 	btn,
 	errorDiv,
-	langInput,
 	loadingDiv,
 	pageInput,
 	perPageInput,
@@ -10,7 +9,7 @@ import {
 	resultDiv,
 } from "./html";
 import { CONFIG } from "./vars";
-import { langData } from "./words";
+import { getLangData, getSelectedLanguages, loadLanguages } from "./words";
 
 export async function findRandomRepo() {
 	btn.disabled = true;
@@ -20,16 +19,16 @@ export async function findRandomRepo() {
 	resultDataDiv.innerHTML = "";
 
 	try {
-		const language = langInput.value;
-		const filtered =
-			language === "all"
-				? langData
-				: langData.filter(w => {
-						const lang = w.language.toLowerCase();
-						return lang === language.toLowerCase();
-					});
+		const languages = getSelectedLanguages();
+		if (!languages.length) throw new Error("Select at least one language");
 
-		if (!filtered.length) throw new Error(`No words found for "${language}"`);
+		await loadLanguages(languages);
+
+		const filtered = getLangData(languages);
+
+		if (!filtered.length) {
+			throw new Error(`No words found for "${languages.join(", ")}"`);
+		}
 
 		const randomWord = filtered[Math.floor(Math.random() * filtered.length)];
 
@@ -60,7 +59,7 @@ export async function findRandomRepo() {
 
 		qs("#word").innerHTML = randomWord.word;
 		qs("#category").innerHTML = randomWord.category || "-";
-		qs("#lang").innerHTML = randomWord.language || language;
+		qs("#lang").innerHTML = randomWord.language || languages.join(", ");
 
 		ghData.items.forEach((repo: any) => {
 			const div = document.createElement("div");
@@ -88,6 +87,6 @@ ${repo.language ? `<p>Language: ${repo.language}</p>` : ""}
 		errorDiv.style.display = "";
 	} finally {
 		loadingDiv.style.display = "none";
-		btn.disabled = false;
+		btn.disabled = getSelectedLanguages().length === 0;
 	}
 }
