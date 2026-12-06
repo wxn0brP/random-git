@@ -11,6 +11,7 @@ https://wxn0brp.github.io/random-git
 - Filter by word language (16 languages)
 - Pagination support (page & per-page options)
 - Displays repository info: stars, forks, description, last update
+- Keeps a local history of found repositories, with clear and txt export options
 
 ## Tech Stack
 

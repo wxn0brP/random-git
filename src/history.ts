@@ -1,5 +1,6 @@
 import {
 	clearHistoryBtn,
+	exportHistoryBtn,
 	historyDiv,
 	historyPanel,
 	toggleHistoryBtn,
@@ -42,8 +43,31 @@ function clearHistory() {
 	renderHistory();
 }
 
+function exportHistory() {
+	const history = getHistory();
+	if (history.length === 0) return;
+
+	const blob = new Blob(
+		[
+			`${history.join("\n")}\n`,
+		],
+		{
+			type: "text/plain;charset=utf-8",
+		},
+	);
+	const url = URL.createObjectURL(blob);
+	const link = document.createElement("a");
+	link.href = url;
+	link.download = "random-git-history.txt";
+	document.body.append(link);
+	link.click();
+	link.remove();
+	setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
 renderHistory();
 clearHistoryBtn.addEventListener("click", clearHistory);
+exportHistoryBtn.addEventListener("click", exportHistory);
 const toggleHistory = createToggle(toggleHistoryBtn, historyPanel);
 toggleHistoryBtn.addEventListener("click", toggleHistory);
 
